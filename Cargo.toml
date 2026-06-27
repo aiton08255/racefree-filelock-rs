@@ -1,0 +1,42 @@
+[package]
+name = "racefree-filelock"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["aiton08255 <ait.on.08255@gmail.com>"]
+description = "Atomic cross-process PID-file lock with safe stale-holder takeover. ~400 LOC, minimal deps."
+license = "MIT"
+repository = "https://github.com/aiton08255/racefree-filelock-rs"
+homepage = "https://github.com/aiton08255/racefree-filelock-rs"
+documentation = "https://docs.rs/racefree-filelock"
+readme = "README.md"
+keywords = ["filelock", "pid-file", "singleton", "concurrency", "atomic"]
+categories = ["concurrency", "filesystem", "os"]
+
+[features]
+default = []
+# Adds the `identity` parameter for liveness checks — requires reading
+# process command lines via the `sysinfo` crate. Without this feature
+# the lock falls back to existence-only checks (still correct in the
+# common case, fragile under heavy PID reuse).
+identity = ["dep:sysinfo"]
+
+[dependencies]
+sysinfo = { version = "0.32", optional = true, default-features = false, features = ["system"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lib]
+name = "racefree_filelock"
+path = "src/lib.rs"
+
+[[test]]
+name = "lock_tests"
+path = "tests/lock_tests.rs"

@@ -1,0 +1,76 @@
+# ===== Rust =====
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Cargo.lock for libraries: convention is to commit it for binaries
+# but not libraries. This is a library, so it's gitignored.
+Cargo.lock
+
+# ===== Editors / IDEs =====
+.idea/
+.vscode/
+.vscode-test/
+.history/
+*.swp
+*.swo
+*~
+
+# ===== Claude Code / AI assistant metadata =====
+.claude/
+.cursor/
+.aider*
+.continue/
+.codeium/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ===== Lock-file runtime artifacts =====
+*.pid
+
+# ===== Logs =====
+*.log
+
+# ===== SECRETS — never commit any of these =====
+.env
+.env.*
+*.env
+.envrc
+secrets/
+secret/
+credentials.json
+credentials.yaml
+credentials.yml
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+service-account*.json
+gcp-key*.json
+aws-credentials*
+.aws/
+.gcp/
+.azure/
+config.local.*
+*.local
+*-secret.*
+*-secrets.*
+
+# ===== AI/ML provider tokens =====
+.anthropic
+.openai
+.huggingface/
+
+# ===== Allow template / sample files =====
+!.env.example
+!.env.sample
